@@ -3,7 +3,7 @@ import { useTasks } from '../../hooks/useTasks';
 import { Task, TaskType } from '../../types';
 
 export const TaskManager: React.FC = () => {
-  const { tasks, addTask, deleteTask } = useTasks();
+  const { tasks, addTask, deleteTask, loading, error } = useTasks();
   const [showAddForm, setShowAddForm] = useState(false);
   const [newTask, setNewTask] = useState({
     title: '',
@@ -28,10 +28,26 @@ export const TaskManager: React.FC = () => {
         <button
           onClick={() => setShowAddForm(true)}
           className="bg-echo-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-echo-primary/90"
+          disabled={loading}
         >
           + Add Task
         </button>
       </div>
+
+      {/* Error message */}
+      {error && (
+        <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg text-yellow-800 text-sm">
+          {error}
+        </div>
+      )}
+
+      {/* Loading indicator */}
+      {loading && (
+        <div className="mb-4 text-center text-echo-text/60">
+          <div className="inline-block animate-spin rounded-full h-6 w-6 border-b-2 border-echo-primary"></div>
+          <span className="ml-2">Loading...</span>
+        </div>
+      )}
 
       {/* Task list */}
       <div className="space-y-3">
@@ -43,13 +59,12 @@ export const TaskManager: React.FC = () => {
             <div className="flex justify-between items-start">
               <div className="flex-1">
                 <div className="flex items-center gap-2">
-                  <span className={`px-2 py-1 rounded text-xs font-medium ${
-                    task.type === 'medicine'
-                      ? 'bg-blue-100 text-blue-700'
-                      : task.type === 'cognitive'
+                  <span className={`px-2 py-1 rounded text-xs font-medium ${task.type === 'medicine'
+                    ? 'bg-blue-100 text-blue-700'
+                    : task.type === 'cognitive'
                       ? 'bg-purple-100 text-purple-700'
                       : 'bg-gray-100 text-gray-700'
-                  }`}>
+                    }`}>
                     {task.type}
                   </span>
                   {task.completed && (

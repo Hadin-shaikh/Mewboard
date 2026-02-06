@@ -1,11 +1,15 @@
 import React from 'react';
 import { Link, Outlet, useNavigate } from 'react-router-dom';
+import { storage } from '../../utils/storage';
 
 export const CaregiverDashboard: React.FC = () => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    navigate('/caregiver/login');
+    // Clear the caregiver PIN from storage
+    storage.setCaregiverPin('');
+    // Navigate back to patient home
+    navigate('/');
   };
 
   return (
