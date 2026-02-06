@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { PatientLanding } from './components/patient/PatientLanding';
 import { CaregiverLogin } from './components/caregiver/CaregiverLogin';

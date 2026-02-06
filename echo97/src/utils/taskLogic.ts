@@ -1,5 +1,5 @@
 import { Task, TaskCompletion } from '../types';
-import { getCurrentDate, isToday } from './timeUtils';
+import { isToday } from './timeUtils';
 
 /**
  * Deterministic task management logic

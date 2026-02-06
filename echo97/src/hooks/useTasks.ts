@@ -54,7 +54,7 @@ export function useTasks() {
     storage.setTaskCompletions(updatedCompletions);
   };
 
-  const addTask = (task: Omit<Task, 'id' | 'createdAt'>) => {
+  const addTask = (task: Omit<Task, 'id' | 'createdAt' | 'completed'>) => {
     const newTask: Task = {
       ...task,
       id: `task-${Date.now()}`,
