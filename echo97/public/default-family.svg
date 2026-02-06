@@ -1,0 +1,27 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Warm background -->
+  <rect width="800" height="600" fill="#FFF8F0"/>
+  
+  <!-- Simple family illustration -->
+  <g id="family-group" transform="translate(200, 150)">
+    <!-- Parent 1 -->
+    <circle cx="100" cy="100" r="50" fill="#4A90A4" opacity="0.3"/>
+    <circle cx="100" cy="80" r="30" fill="#4A90A4" opacity="0.5"/>
+    
+    <!-- Parent 2 -->
+    <circle cx="250" cy="100" r="50" fill="#F4A460" opacity="0.3"/>
+    <circle cx="250" cy="80" r="30" fill="#F4A460" opacity="0.5"/>
+    
+    <!-- Child 1 -->
+    <circle cx="400" cy="120" r="40" fill="#52C17A" opacity="0.3"/>
+    <circle cx="400" cy="105" r="25" fill="#52C17A" opacity="0.5"/>
+  </g>
+  
+  <!-- Warm text -->
+  <text x="400" y="450" font-family="Inter, sans-serif" font-size="32" fill="#2C3E50" text-anchor="middle" font-weight="600">
+    Your Family
+  </text>
+  <text x="400" y="490" font-family="Inter, sans-serif" font-size="20" fill="#5A6C7D" text-anchor="middle">
+    Upload family photos in caregiver settings
+  </text>
+</svg>

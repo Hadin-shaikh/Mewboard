@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  /* Smooth scrolling prevents disorientation */
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  /* Increased base font size from 16px to 18px for readability */
+  font-size: 18px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+    'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  -webkit-user-select: none;
+  user-select: none;
+  /* Gentle transition timing for reassurance */
+  transition: transform 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              background-color 200ms ease-out,
+              border-color 200ms ease-out;
+}
+
+/* Physical feedback on button press */
+button:active {
+  transform: scale(0.97);
+}
+
+/* Ensure touch targets meet minimum size for motor control */
+button, a, [role="button"] {
+  min-width: 44px;
+  min-height: 44px;
+}
