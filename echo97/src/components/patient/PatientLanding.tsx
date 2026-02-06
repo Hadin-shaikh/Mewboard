@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { FamilyPhotoSection } from './FamilyPhotoSection';
 import { GreetingCard } from './GreetingCard';
 import { PatientInfoCard } from './PatientInfoCard';
@@ -13,8 +14,13 @@ import { daysSince } from '../../utils/timeUtils';
 export const PatientLanding: React.FC = () => {
   const { profile } = usePatientProfile();
   const { tasks, completeTask } = useTasks();
+  const navigate = useNavigate();
   const [showFlashcards, setShowFlashcards] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
+  const [showCaregiverLogin, setShowCaregiverLogin] = useState(false);
+  const [caregiverPin, setCaregiverPin] = useState('');
+  const [loginError, setLoginError] = useState('');
+  const [isSetup, setIsSetup] = useState(false);
 
   useEffect(() => {
     // Check if flashcards should auto-trigger
@@ -30,6 +36,36 @@ export const PatientLanding: React.FC = () => {
       return () => clearTimeout(timer);
     }
   }, []);
+
+  useEffect(() => {
+    // Check if PIN is already set
+    const storedPin = storage.getCaregiverPin();
+    setIsSetup(!storedPin);
+  }, [showCaregiverLogin]);
+
+  const handleCaregiverLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (caregiverPin.length !== 4) {
+      setLoginError('PIN must be 4 digits');
+      return;
+    }
+
+    if (isSetup) {
+      // Set new PIN
+      storage.setCaregiverPin(caregiverPin);
+      navigate('/caregiver/tasks');
+    } else {
+      // Verify PIN
+      const storedPin = storage.getCaregiverPin();
+      if (caregiverPin === storedPin) {
+        navigate('/caregiver/tasks');
+      } else {
+        setLoginError('Incorrect PIN');
+        setCaregiverPin('');
+      }
+    }
+  };
 
   const handleFlashcardComplete = () => {
     const settings = storage.getAppSettings();
@@ -71,9 +107,18 @@ export const PatientLanding: React.FC = () => {
                   setShowFlashcards(true);
                   setShowMenu(false);
                 }}
-                className="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-100"
+                className="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-100 mb-2"
               >
                 🧩 Family Memory Game
+              </button>
+              <button
+                onClick={() => {
+                  setShowCaregiverLogin(true);
+                  setShowMenu(false);
+                }}
+                className="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-100"
+              >
+                🔒 Caregiver Login
               </button>
             </div>
           </div>
@@ -93,6 +138,63 @@ export const PatientLanding: React.FC = () => {
           onComplete={handleFlashcardComplete}
           onClose={() => setShowFlashcards(false)}
         />
+      )}
+
+      {/* Caregiver Login Modal */}
+      {showCaregiverLogin && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-6">
+          <div className="bg-white rounded-2xl p-8 max-w-md w-full shadow-xl">
+            <div className="flex justify-between items-start mb-4">
+              <h2 className="text-2xl font-bold text-echo-text">
+                {isSetup ? 'Set Up Caregiver PIN' : 'Caregiver Login'}
+              </h2>
+              <button
+                onClick={() => {
+                  setShowCaregiverLogin(false);
+                  setCaregiverPin('');
+                  setLoginError('');
+                }}
+                className="text-gray-400 hover:text-gray-600"
+              >
+                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            <p className="text-echo-text/70 mb-6">
+              {isSetup
+                ? 'Create a 4-digit PIN to access caregiver features'
+                : 'Enter your 4-digit PIN to continue'}
+            </p>
+
+            <form onSubmit={handleCaregiverLogin}>
+              <input
+                type="password"
+                inputMode="numeric"
+                maxLength={4}
+                value={caregiverPin}
+                onChange={e => {
+                  setCaregiverPin(e.target.value.replace(/\D/g, ''));
+                  setLoginError('');
+                }}
+                placeholder="••••"
+                className="w-full text-center text-4xl tracking-widest border-2 border-gray-200 rounded-xl py-4 mb-4 focus:border-echo-primary focus:outline-none"
+                autoFocus
+              />
+
+              {loginError && (
+                <p className="text-red-500 text-sm mb-4">{loginError}</p>
+              )}
+
+              <button
+                type="submit"
+                className="w-full bg-echo-primary text-white rounded-xl py-3 font-semibold hover:bg-echo-primary/90 active:scale-95 transition-all"
+              >
+                {isSetup ? 'Create PIN' : 'Login'}
+              </button>
+            </form>
+          </div>
+        </div>
       )}
     </div>
   );

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { PatientLanding } from './components/patient/PatientLanding';
 import { CaregiverLogin } from './components/caregiver/CaregiverLogin';
@@ -8,9 +8,23 @@ import { StatsView } from './components/caregiver/StatsView';
 import { LocationView } from './components/caregiver/LocationView';
 import { SettingsView } from './components/caregiver/SettingsView';
 import { FamilyManager } from './components/caregiver/FamilyManager';
+import { storage } from './utils/storage';
 
 function App() {
   const [caregiverAuthenticated, setCaregiverAuthenticated] = useState(false);
+
+  // Check if caregiver PIN is set (logged in via modal)
+  useEffect(() => {
+    const checkAuth = () => {
+      const pin = storage.getCaregiverPin();
+      setCaregiverAuthenticated(!!pin);
+    };
+
+    checkAuth();
+    // Listen for storage changes (when login happens in modal)
+    window.addEventListener('storage', checkAuth);
+    return () => window.removeEventListener('storage', checkAuth);
+  }, []);
 
   return (
     <BrowserRouter>
